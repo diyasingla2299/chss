@@ -105,7 +105,7 @@ public class OrderController {
         orderService.deleteOrder(orderId);
         return ResponseEntity.noContent().build();
     }
-
+  //http://localhost:8888/api/orders/estimate?buyerId=2&productId=11
     @GetMapping("/estimate")
     public int estimateDelivery(@RequestParam int buyerId, @RequestParam int productId) {
         return orderService.placeOrder(buyerId, productId);

@@ -19,6 +19,8 @@ public class OrderRowMapper implements RowMapper<Order> {
 		o.setTotalAmount(rs.getBigDecimal("total_amount"));
 		o.setShippingAddress(rs.getString("shipping_address"));	
 		o.setOrderStatus(rs.getString("orderStatus"));
+		o.setPaymentMethod(rs.getString("payment_method"));
+		o.setRazorpayOrderId(rs.getString("razorpay_order_id"));
 		Timestamp placed = rs.getTimestamp("placed_at");
             if(placed != null) {
 			LocalDateTime placedAt = placed.toLocalDateTime();

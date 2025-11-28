@@ -27,7 +27,7 @@ public class PaymentServiceImpl implements PaymentService {
 
     private Payment dtoToModel(PaymentDto dto) {
         Payment payment = new Payment();
-        payment.setPaymentId(dto.getPayment_id());
+        //payment.setPaymentId(dto.getPayment_id());
         payment.setOrderId(dto.getOrderId());
         payment.setUserId(dto.getUserId());
         payment.setAmount(dto.getAmount());

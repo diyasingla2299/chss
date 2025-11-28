@@ -1,5 +1,6 @@
 package com.ShopSphere.shop_sphere.controller;
 
+import java.math.BigDecimal;
 import java.net.URI;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -14,7 +15,7 @@ import com.ShopSphere.shop_sphere.service.OrderItemsService;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/api/orders-items")
+@RequestMapping("/api/order-items")
 public class OrderItemController {
 
     private final OrderItemsService orderItemsService;
@@ -25,13 +26,13 @@ public class OrderItemController {
 
     private OrderItem dtoToEntity(OrderItemDto dto) {
         OrderItem item = new OrderItem();
-        item.setOrderItemsId(dto.getOrderItemsid());
+       // item.setOrderItemsId(dto.getOrderItemsid());
         item.setOrderId(dto.getOrderId());
         item.setProductId(dto.getProductId());
         item.setProductName(dto.getProductName());
         item.setQuantity(dto.getQuantity());
         item.setUnitPrice(dto.getUnitPrice());
-        item.setTotalItemPrice(dto.getTotalItemPrice());
+        item.setTotalItemPrice(dto.getUnitPrice().multiply(BigDecimal.valueOf(dto.getQuantity())));
         return item;
     }
 

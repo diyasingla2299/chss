@@ -241,39 +241,51 @@ public class OrderServiceImpl implements OrderService {
      */
     private void syncPaymentWithOrder(int orderId, String newOrderStatus) {
 
-        PaymentDto payment;
-        try {
-            payment = paymentService.getPaymentByOrderId(orderId);
-        } catch (RuntimeException ex) {
-            // no payment exists for this order (e.g. weird test state)
-            return;
-        }
-
+        PaymentDto payment = paymentService.getPaymentByOrderId(orderId);
+       
         if (payment == null) {
             return;
         }
-
+String method = payment.getPaymentMethod();
         String current = payment.getStatus();
         String target = current;
-
-        if ("PENDING".equalsIgnoreCase(newOrderStatus)) {
-            target = "PENDING";
-        } else if ("PROCESSING".equalsIgnoreCase(newOrderStatus)
-                || "SHIPPED".equalsIgnoreCase(newOrderStatus)
-                || "DELIVERED".equalsIgnoreCase(newOrderStatus)
-                || "PAID".equalsIgnoreCase(newOrderStatus)) {
-            target = "PAID";
-        } else if ("CANCELLED".equalsIgnoreCase(newOrderStatus)
-                || "REFUNDED".equalsIgnoreCase(newOrderStatus)
-                || "EXPIRED".equalsIgnoreCase(newOrderStatus)) {
-
-            if ("PAID".equalsIgnoreCase(current)) {
-                target = "REFUNDED";
-            } else if (!"REFUNDED".equalsIgnoreCase(current)) {
-                target = "FAILED";
-            }
+        
+        if("FAILED".equalsIgnoreCase(current) || "REFUNDED".equalsIgnoreCase(current)) {
+        	return;
         }
 
+        if ("COD".equalsIgnoreCase(method)) {
+            if ("DELIVERED".equalsIgnoreCase(newOrderStatus)) {
+         	   target = "PAID";
+            } else if ("CANCELLED".equalsIgnoreCase(newOrderStatus)
+         	   || "EXPIRED".equalsIgnoreCase(newOrderStatus)){
+         		   target ="FAILED";
+            }else if ("REFUNDED".equalsIgnoreCase(newOrderStatus)) {
+         	   target = "REFUNDED";
+            }
+            else{
+         	   target ="PENDING";
+            }
+         	 
+            }
+        
+       
+        
+         else if ("UPI".equalsIgnoreCase(method)) {
+               if ("CANCELLED".equalsIgnoreCase(newOrderStatus)) {
+            	   target = "FAILED";
+               } else if ("REFUNDED".equalsIgnoreCase(newOrderStatus)) {
+            	   target = "REFUNDED";
+               } else if ("EXPIRED".equalsIgnoreCase(newOrderStatus)) {
+            	   target = "FAILED";
+               } else if ("PENDING".equalsIgnoreCase(newOrderStatus)) {
+            	   target = "PENDING";
+               }else{
+            	   target ="PAID";
+               }
+            	 
+               }
+             
         if (!target.equalsIgnoreCase(current)) {
             paymentService.updatePaymentStatus(payment.getPayment_id(), target);
         }

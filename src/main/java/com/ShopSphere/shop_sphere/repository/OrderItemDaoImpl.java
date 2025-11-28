@@ -38,7 +38,7 @@ public class OrderItemDaoImpl implements OrderItemDao {
 
         String sql = "INSERT INTO order_items " +
                      "(order_id, product_id, product_name, quantity, unit_price, total_item_price) " +
-                     "VALUES (?, ?, ?, ?, ?, ?)";
+                     "VALUES (?, ?, ?, ?, ?,?)";
 
         KeyHolder keyHolder = new GeneratedKeyHolder();
 
